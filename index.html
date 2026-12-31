@@ -3,59 +3,57 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Armandeep Singh // 剣道 • 開発者</title>
+  <title>Armandeep Singh // 開発者</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+JP:wght@400;700;900&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
 
   <style>
     :root {
-      --accent: #c1121f;
-      --accent-rgb: 193, 18, 31;
-      --violet: #5a189a;
-      --violet-rgb: 90, 24, 154;
-      --paper: #f1ede4;
-      --bg: #070709;
-      --panel: rgba(11, 11, 15, 0.88);
-      --panel-inner: rgba(6, 6, 9, 0.84);
-      --border: rgba(193, 18, 31, 0.36);
-      --text: #f1ede4;
-      --muted: #9a979e;
-      --jp-watermark: rgba(193, 18, 31, 0.07);
+      /* Default: Sumi Ink & Crimson (Japanese Cyberpunk) */
+      --accent: #ff2a55;
+      --accent-rgb: 255, 42, 85;
+      --accent-2: #ff6b35;
+      --bg: #050507;
+      --panel: rgba(10, 10, 14, 0.84);
+      --panel-inner: rgba(5, 5, 8, 0.78);
+      --border: rgba(255, 42, 85, 0.32);
+      --text: #f4f4f6;
+      --muted: #8b8d98;
+      --jp-watermark: rgba(255, 42, 85, 0.06);
     }
 
     body[data-theme="emerald"] {
       --accent: #00ff66;
       --accent-rgb: 0, 255, 102;
-      --violet: #0077b6;
-      --violet-rgb: 0, 119, 182;
+      --accent-2: #00c4ff;
       --bg: #030705;
-      --panel: rgba(6, 14, 10, 0.88);
-      --panel-inner: rgba(2, 7, 4, 0.84);
-      --border: rgba(0, 255, 102, 0.34);
-      --jp-watermark: rgba(0, 255, 102, 0.06);
+      --panel: rgba(6, 14, 10, 0.84);
+      --panel-inner: rgba(2, 7, 4, 0.8);
+      --border: rgba(0, 255, 102, 0.3);
+      --jp-watermark: rgba(0, 255, 102, 0.055);
     }
 
     body[data-theme="cyan"] {
       --accent: #00e5ff;
       --accent-rgb: 0, 229, 255;
-      --violet: #7b61ff;
-      --violet-rgb: 123, 97, 255;
+      --accent-2: #7b61ff;
       --bg: #03060c;
-      --panel: rgba(6, 12, 22, 0.88);
-      --panel-inner: rgba(2, 6, 12, 0.84);
-      --border: rgba(0, 229, 255, 0.34);
-      --jp-watermark: rgba(0, 229, 255, 0.06);
+      --panel: rgba(6, 12, 22, 0.84);
+      --panel-inner: rgba(2, 6, 12, 0.8);
+      --border: rgba(0, 229, 255, 0.3);
+      --jp-watermark: rgba(0, 229, 255, 0.055);
     }
 
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
     body {
       min-height: 100vh;
-      background:
-        radial-gradient(circle at 18% 15%, rgba(var(--accent-rgb), 0.14), transparent 42%),
-        radial-gradient(circle at 85% 82%, rgba(var(--violet-rgb), 0.18), transparent 46%),
-        var(--bg);
+      background-color: var(--bg);
       color: var(--text);
       font-family: "JetBrains Mono", "Noto Sans JP", monospace;
       display: flex;
@@ -67,6 +65,7 @@
       perspective: 1200px;
     }
 
+    /* Matrix Canvas */
     #matrix {
       position: fixed;
       inset: 0;
@@ -76,22 +75,24 @@
       pointer-events: none;
     }
 
+    /* Scanline + Vignette */
     .crt-overlay {
       position: fixed;
       inset: 0;
       z-index: 1;
       pointer-events: none;
       background:
-        radial-gradient(circle at center, transparent 34%, rgba(0, 0, 0, 0.84) 100%),
+        radial-gradient(circle at center, transparent 35%, rgba(0, 0, 0, 0.82) 100%),
         repeating-linear-gradient(
           0deg,
-          rgba(0, 0, 0, 0.15) 0px,
-          rgba(0, 0, 0, 0.15) 1px,
+          rgba(0, 0, 0, 0.16) 0px,
+          rgba(0, 0, 0, 0.16) 1px,
           transparent 1px,
           transparent 3px
         );
     }
 
+    /* Vertical Japanese Kanji Background Decor */
     .jp-side {
       position: fixed;
       top: 50%;
@@ -99,7 +100,7 @@
       writing-mode: vertical-rl;
       font-family: "Noto Sans JP", sans-serif;
       font-weight: 900;
-      font-size: clamp(2.2rem, 6vw, 4.4rem);
+      font-size: clamp(2.2rem, 6vw, 4.5rem);
       letter-spacing: 0.35em;
       color: var(--jp-watermark);
       z-index: 1;
@@ -109,67 +110,72 @@
     .jp-left { left: 2vw; }
     .jp-right { right: 2vw; }
 
+    /* Main Cyber-IDE Window */
     .card {
       position: relative;
       z-index: 2;
       width: 100%;
-      max-width: 482px;
+      max-width: 470px;
       background: var(--panel);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
       border: 1px solid var(--border);
+      /* Sharp Japanese mecha chamfered corners */
       clip-path: polygon(
-        20px 0%, 100% 0%, 100% calc(100% - 20px),
-        calc(100% - 20px) 100%, 0% 100%, 0% 20px
+        18px 0%, 100% 0%, 100% calc(100% - 18px),
+        calc(100% - 18px) 100%, 0% 100%, 0% 18px
       );
       box-shadow:
-        0 30px 75px rgba(0, 0, 0, 0.88),
-        0 0 42px rgba(var(--accent-rgb), 0.16);
+        0 30px 70px rgba(0, 0, 0, 0.85),
+        0 0 40px rgba(var(--accent-rgb), 0.14);
       transform-style: preserve-3d;
       transition: transform 0.14s ease-out, border-color 0.35s ease;
     }
 
-    .card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        118deg,
-        transparent 44%,
-        rgba(241, 237, 228, 0.08) 49.5%,
-        rgba(var(--accent-rgb), 0.25) 50.5%,
-        transparent 56%
-      );
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    .ide-bar, .card-body, .footer-bar {
-      position: relative;
-      z-index: 2;
-    }
-
+    /* IDE Title Bar */
     .ide-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
       padding: 11px 16px;
-      background: rgba(0, 0, 0, 0.62);
-      border-bottom: 1px solid rgba(var(--accent-rgb), 0.26);
+      background: rgba(0, 0, 0, 0.55);
+      border-bottom: 1px solid rgba(var(--accent-rgb), 0.22);
       font-size: 0.72rem;
     }
 
-    .ide-left { display: flex; align-items: center; gap: 10px; }
-    .win-dots { display: flex; gap: 6px; }
-    .win-dot { width: 9px; height: 9px; border-radius: 50%; }
+    .ide-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .win-dots {
+      display: flex;
+      gap: 6px;
+    }
+    .win-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+    }
     .dot-red { background: #ff5f56; }
     .dot-yellow { background: #ffbd2e; }
     .dot-green { background: #27c93f; }
 
-    .ide-title { color: var(--muted); letter-spacing: 0.3px; }
-    .ide-title b { color: var(--accent); font-weight: 600; }
+    .ide-title {
+      color: var(--muted);
+      letter-spacing: 0.3px;
+    }
+    .ide-title b {
+      color: var(--accent);
+      font-weight: 600;
+    }
 
-    .ide-controls { display: flex; align-items: center; gap: 8px; }
+    .ide-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
 
     .sound-btn {
       background: transparent;
@@ -184,7 +190,7 @@
     .sound-btn.on {
       color: var(--accent);
       border-color: var(--accent);
-      background: rgba(var(--accent-rgb), 0.12);
+      background: rgba(var(--accent-rgb), 0.1);
     }
 
     .theme-dot {
@@ -192,152 +198,121 @@
       height: 11px;
       border-radius: 2px;
       cursor: pointer;
-      border: 1px solid rgba(255, 255, 255, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.4);
       transition: transform 0.2s;
     }
     .theme-dot:hover { transform: scale(1.25) rotate(45deg); }
-    .theme-dot[data-set="crimson"] { background: #c1121f; }
+    .theme-dot[data-set="crimson"] { background: #ff2a55; }
     .theme-dot[data-set="emerald"] { background: #00ff66; }
     .theme-dot[data-set="cyan"] { background: #00e5ff; }
 
-    .card-body { padding: 22px 22px 18px; }
+    /* Inner Body */
+    .card-body {
+      padding: 24px 22px 20px;
+    }
 
+    /* Profile Header */
     .profile-header {
       display: flex;
       align-items: center;
       gap: 18px;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
 
     .avatar-frame {
       position: relative;
-      width: 102px;
-      height: 102px;
+      width: 88px;
+      height: 88px;
       flex-shrink: 0;
       display: grid;
       place-items: center;
     }
 
-    .crest-svg {
+    .avatar-ring {
       position: absolute;
-      inset: -8px;
-      width: calc(100% + 16px);
-      height: calc(100% + 16px);
-      pointer-events: none;
-      z-index: 2;
-      filter: drop-shadow(0 0 10px rgba(var(--accent-rgb), 0.45));
+      inset: -3px;
+      border: 2px dashed var(--accent);
+      animation: spin 16s linear infinite;
+      box-shadow: 0 0 18px rgba(var(--accent-rgb), 0.35);
     }
 
-    .enso-arc {
-      transform-origin: 60px 60px;
-      animation: ensoDrift 14s linear infinite;
-    }
-    @keyframes ensoDrift {
+    @keyframes spin {
       to { transform: rotate(360deg); }
     }
 
-    .pfp-shell {
+    .avatar-frame img {
       position: relative;
       z-index: 1;
-      width: 82px;
-      height: 82px;
-      overflow: hidden;
-      border: 2px solid rgba(241, 237, 228, 0.72);
-      clip-path: polygon(
-        12px 0%, calc(100% - 12px) 0%, 100% 12px,
-        100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%,
-        0% calc(100% - 12px), 0% 12px
-      );
-      background: #0b0b0e;
-    }
-
-    .pfp-shell img {
-      width: 100%;
-      height: 100%;
+      width: 78px;
+      height: 78px;
       object-fit: cover;
-      filter: grayscale(0.72) contrast(1.36) brightness(0.92) saturate(1.15);
-      transition: transform 0.35s ease, filter 0.35s ease;
+      border: 2px solid var(--bg);
+      filter: contrast(1.06);
     }
 
-    .avatar-frame:hover .pfp-shell img {
-      transform: scale(1.06);
-      filter: grayscale(0.25) contrast(1.25) brightness(1);
-    }
-
-    .pfp-shell::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(135deg, rgba(var(--accent-rgb), 0.24), transparent 48%, rgba(var(--violet-rgb), 0.28)),
-        repeating-linear-gradient(
-          -32deg,
-          transparent 0px,
-          transparent 13px,
-          rgba(241, 237, 228, 0.38) 13px,
-          rgba(241, 237, 228, 0.38) 14.5px,
-          transparent 14.5px
-        );
-      pointer-events: none;
-      mix-blend-mode: screen;
-    }
-
+    /* Japanese Hanko Seal Stamp */
     .hanko-stamp {
       position: absolute;
-      bottom: -4px;
-      right: -4px;
-      z-index: 3;
+      bottom: -6px;
+      right: -8px;
+      z-index: 2;
       width: 24px;
       height: 24px;
       background: var(--accent);
-      color: var(--paper);
+      color: #050507;
       font-family: "Noto Sans JP", sans-serif;
       font-weight: 900;
       font-size: 0.72rem;
       display: grid;
       place-items: center;
-      border: 1px solid rgba(241, 237, 228, 0.75);
-      box-shadow: 0 0 12px rgba(var(--accent-rgb), 0.75);
+      border: 1px solid #fff;
+      box-shadow: 0 0 10px rgba(var(--accent-rgb), 0.7);
     }
 
-    .identity { text-align: left; flex: 1; min-width: 0; }
+    .identity {
+      text-align: left;
+      flex: 1;
+      min-width: 0;
+    }
 
     .jp-sub {
       font-family: "Noto Sans JP", sans-serif;
       font-size: 0.68rem;
-      letter-spacing: 0.2em;
+      letter-spacing: 0.22em;
       color: var(--accent);
-      margin-bottom: 3px;
+      margin-bottom: 2px;
+      text-transform: uppercase;
     }
 
     .name {
       font-family: "Space Grotesk", sans-serif;
-      font-size: 1.46rem;
+      font-size: 1.48rem;
       font-weight: 700;
       line-height: 1.15;
+      letter-spacing: -0.3px;
       margin-bottom: 6px;
-      text-shadow: 0 0 14px rgba(var(--accent-rgb), 0.32);
+      text-shadow: 0 0 14px rgba(var(--accent-rgb), 0.3);
     }
 
     .meta-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 7px;
-      font-size: 0.7rem;
+      gap: 8px;
+      font-size: 0.72rem;
     }
 
     .loc-link {
       color: var(--muted);
       text-decoration: none;
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       padding: 2px 8px;
       transition: 0.2s;
     }
     .loc-link:hover {
       color: var(--text);
       border-color: var(--accent);
-      background: rgba(var(--accent-rgb), 0.12);
+      background: rgba(var(--accent-rgb), 0.1);
     }
 
     .status-badge {
@@ -359,36 +334,15 @@
       50% { opacity: 0.3; }
     }
 
-    .dojo-strip {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 11px;
-      margin-bottom: 12px;
-      background: rgba(var(--accent-rgb), 0.08);
-      border: 1px solid rgba(var(--accent-rgb), 0.25);
-      font-size: 0.69rem;
-    }
-    .dojo-tag {
-      color: var(--paper);
-      font-family: "Noto Sans JP", sans-serif;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-    }
-    .dojo-rank {
-      color: var(--accent);
-      font-weight: 700;
-    }
-
+    /* Code Bio Block */
     .code-snippet {
       background: var(--panel-inner);
       border-left: 3px solid var(--accent);
       padding: 10px 12px;
-      font-size: 0.73rem;
+      font-size: 0.74rem;
       line-height: 1.55;
-      margin-bottom: 15px;
-      color: #dcd9d2;
+      margin-bottom: 16px;
+      color: #d4d4dc;
       text-align: left;
       overflow-x: auto;
     }
@@ -396,11 +350,12 @@
     .str { color: #a5f3fc; }
     .fn { color: #fde047; }
 
+    /* Social Link Buttons */
     .links-grid {
       display: flex;
       flex-direction: column;
       gap: 9px;
-      margin-bottom: 15px;
+      margin-bottom: 16px;
     }
 
     .link-btn {
@@ -412,7 +367,7 @@
       text-decoration: none;
       color: var(--text);
       background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(var(--accent-rgb), 0.22);
+      border: 1px solid rgba(var(--accent-rgb), 0.2);
       padding: 11px 14px;
       transition: all 0.22s ease;
     }
@@ -422,11 +377,15 @@
       position: absolute;
       inset: 0;
       width: 0%;
-      background: linear-gradient(90deg, rgba(var(--accent-rgb), 0.2), transparent);
+      background: linear-gradient(90deg, rgba(var(--accent-rgb), 0.18), transparent);
       transition: width 0.28s ease;
       z-index: 0;
     }
-    .link-btn:hover::after { width: 100%; }
+
+    .link-btn:hover::after {
+      width: 100%;
+    }
+
     .link-btn:hover {
       border-color: var(--accent);
       transform: translateX(4px);
@@ -441,14 +400,32 @@
       gap: 11px;
     }
 
-    .btn-idx { font-size: 0.68rem; color: var(--accent); font-weight: 700; }
-    .btn-icon { width: 17px; height: 17px; color: var(--text); }
-    .btn-label { font-size: 0.85rem; font-weight: 600; }
-    .btn-handle { font-size: 0.69rem; color: var(--muted); }
+    .btn-idx {
+      font-size: 0.68rem;
+      color: var(--accent);
+      opacity: 0.85;
+    }
 
+    .btn-icon {
+      width: 17px;
+      height: 17px;
+      color: var(--text);
+    }
+
+    .btn-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .btn-handle {
+      font-size: 0.69rem;
+      color: var(--muted);
+    }
+
+    /* Interactive Mini Terminal */
     .cli-box {
       background: var(--panel-inner);
-      border: 1px solid rgba(var(--accent-rgb), 0.26);
+      border: 1px solid rgba(var(--accent-rgb), 0.25);
       padding: 10px 12px;
       text-align: left;
       font-size: 0.72rem;
@@ -457,22 +434,28 @@
     .cli-output {
       max-height: 82px;
       overflow-y: auto;
-      color: #d6d3cd;
+      color: #cbd5e1;
       line-height: 1.5;
       margin-bottom: 6px;
       scrollbar-width: thin;
       scrollbar-color: var(--accent) transparent;
     }
-    .cli-output .sys { color: var(--accent); }
 
+    .cli-output .sys { color: var(--accent); }
     .cli-input-row {
       display: flex;
       align-items: center;
       gap: 6px;
-      border-top: 1px dashed rgba(255, 255, 255, 0.12);
+      border-top: 1px dashed rgba(255, 255, 255, 0.1);
       padding-top: 6px;
     }
-    .cli-prompt { color: var(--accent); font-weight: 700; user-select: none; }
+
+    .cli-prompt {
+      color: var(--accent);
+      font-weight: 700;
+      user-select: none;
+    }
+
     .cli-input {
       flex: 1;
       background: transparent;
@@ -483,36 +466,41 @@
       font-size: 0.72rem;
     }
 
+    /* Footer */
     .footer-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
       padding: 10px 16px;
-      background: rgba(0, 0, 0, 0.66);
-      border-top: 1px solid rgba(var(--accent-rgb), 0.22);
+      background: rgba(0, 0, 0, 0.6);
+      border-top: 1px solid rgba(var(--accent-rgb), 0.2);
       font-size: 0.68rem;
       color: var(--muted);
     }
 
     .copy-btn {
-      background: rgba(var(--accent-rgb), 0.14);
+      background: rgba(var(--accent-rgb), 0.12);
       color: var(--accent);
-      border: 1px solid rgba(var(--accent-rgb), 0.42);
+      border: 1px solid rgba(var(--accent-rgb), 0.4);
       padding: 4px 10px;
       font-family: "JetBrains Mono", monospace;
       font-size: 0.67rem;
       cursor: pointer;
       transition: 0.2s;
     }
-    .copy-btn:hover { background: var(--accent); color: var(--paper); }
+    .copy-btn:hover {
+      background: var(--accent);
+      color: #050507;
+    }
 
+    /* Toast */
     .toast {
       position: fixed;
       bottom: 22px;
       left: 50%;
       transform: translateX(-50%) translateY(60px);
       background: var(--accent);
-      color: var(--paper);
+      color: #050507;
       font-weight: 700;
       font-size: 0.76rem;
       padding: 8px 18px;
@@ -521,7 +509,10 @@
       transition: 0.25s ease;
       z-index: 20;
     }
-    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
 
     @media (max-width: 520px) {
       .jp-side { display: none; }
@@ -534,10 +525,11 @@
   <canvas id="matrix"></canvas>
   <div class="crt-overlay"></div>
 
-  <div class="jp-side jp-left">剣道・修羅</div>
-  <div class="jp-side jp-right">技・開発者</div>
+  <div class="jp-side jp-left">開発者・創造</div>
+  <div class="jp-side jp-right">東京・コード</div>
 
   <main class="card" id="card">
+    <!-- IDE Window Header -->
     <div class="ide-bar">
       <div class="ide-left">
         <div class="win-dots">
@@ -545,7 +537,7 @@
           <span class="win-dot dot-yellow"></span>
           <span class="win-dot dot-green"></span>
         </div>
-        <span class="ide-title">~/dojo/<b>arman.tsx</b></span>
+        <span class="ide-title">~/dev/<b>arman.tsx</b></span>
       </div>
       <div class="ide-controls">
         <button class="sound-btn" id="soundToggle" type="button">SFX:OFF</button>
@@ -556,61 +548,42 @@
     </div>
 
     <div class="card-body">
+      <!-- Profile Header -->
       <div class="profile-header">
         <div class="avatar-frame">
-          <svg class="crest-svg" viewBox="0 0 120 120" fill="none" aria-hidden="true">
-            <circle class="enso-arc" cx="60" cy="60" r="52"
-              stroke="currentColor" stroke-width="3.2"
-              stroke-dasharray="245 48 35 12" stroke-linecap="round"
-              style="color: var(--accent);" />
-            <line x1="12" y1="108" x2="108" y2="12" stroke="#f1ede4" stroke-width="1.6" opacity="0.65" />
-            <line x1="12" y1="12" x2="108" y2="108" stroke="var(--accent)" stroke-width="1.6" opacity="0.72" />
-            <circle cx="24" cy="96" r="3.5" fill="var(--accent)" />
-            <circle cx="24" cy="24" r="3.5" fill="#f1ede4" />
-          </svg>
-
-          <div class="pfp-shell">
-            <img
-              id="pfpImg"
-              src="./pfp.jpg"
-              alt="Armandeep Singh"
-              onerror="handlePfpError(this)"
-            />
-          </div>
-          <div class="hanko-stamp">斬</div>
+          <div class="avatar-ring"></div>
+          <img src="data:image/jpeg;base64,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" alt="Armandeep Singh" />
+          <div class="hanko-stamp">印</div>
         </div>
 
         <div class="identity">
-          <div class="jp-sub">// 剣道 • ウェブ開発者</div>
+          <div class="jp-sub">// ウェブ開発者 • FULL-STACK</div>
           <h1 class="name">Armandeep Singh</h1>
           <div class="meta-row">
             <a class="loc-link" href="https://maps.app.goo.gl/rPBFSgdY2d1xxusEA" target="_blank" rel="noopener noreferrer">
               ⌘ Sirsa, Haryana
             </a>
             <span class="status-badge">
-              <span class="status-dot"></span> DOJO.ACTIVE
+              <span class="status-dot"></span> ONLINE
             </span>
           </div>
         </div>
       </div>
 
-      <div class="dojo-strip">
-        <span class="dojo-tag">流派: 居合 • SUMI-E UI</span>
-        <span class="dojo-rank">DAN-05 // CSE</span>
-      </div>
-
+      <!-- Real Coder Bio Block -->
       <div class="code-snippet">
-        <div><span class="kw">const</span> shinobi = {</div>
+        <div><span class="kw">const</span> dev = {</div>
         <div>&nbsp;&nbsp;role: <span class="str">"Web Developer"</span>,</div>
-        <div>&nbsp;&nbsp;style: <span class="str">"Katana-Precision UI"</span>,</div>
-        <div>&nbsp;&nbsp;strike: () =&gt; <span class="fn">shipCleanCode</span>(<span class="str">"ZERO_LAG"</span>)</div>
+        <div>&nbsp;&nbsp;stack: [<span class="str">"HTML"</span>, <span class="str">"CSS"</span>, <span class="str">"JS"</span>, <span class="str">"React"</span>],</div>
+        <div>&nbsp;&nbsp;build: () =&gt; <span class="fn">shipCleanUI</span>(<span class="str">"24/7"</span>)</div>
         <div>};</div>
       </div>
 
+      <!-- Social Links -->
       <nav class="links-grid">
         <a class="link-btn" href="https://www.instagram.com/ramgharia_arman_5911/" target="_blank" rel="noopener noreferrer">
           <div class="btn-left">
-            <span class="btn-idx">一</span>
+            <span class="btn-idx">01</span>
             <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <rect x="2" y="2" width="20" height="20" rx="5"></rect>
               <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
@@ -620,13 +593,13 @@
           </div>
           <div class="btn-right">
             <span class="btn-handle">@ramgharia_arman_5911</span>
-            <span>⚔</span>
+            <span>↗</span>
           </div>
         </a>
 
         <a class="link-btn" href="https://github.com/Arman-5911" target="_blank" rel="noopener noreferrer">
           <div class="btn-left">
-            <span class="btn-idx">二</span>
+            <span class="btn-idx">02</span>
             <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
             </svg>
@@ -634,13 +607,13 @@
           </div>
           <div class="btn-right">
             <span class="btn-handle">/Arman-5911</span>
-            <span>⚔</span>
+            <span>↗</span>
           </div>
         </a>
 
         <a class="link-btn" href="https://www.linkedin.com/in/armandeep-singh-487117333/" target="_blank" rel="noopener noreferrer">
           <div class="btn-left">
-            <span class="btn-idx">三</span>
+            <span class="btn-idx">03</span>
             <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
               <rect x="2" y="9" width="4" height="12"></rect>
@@ -650,13 +623,13 @@
           </div>
           <div class="btn-right">
             <span class="btn-handle">in/armandeep-singh</span>
-            <span>⚔</span>
+            <span>↗</span>
           </div>
         </a>
 
         <a class="link-btn" href="https://www.youtube.com/@Auralixthunder" target="_blank" rel="noopener noreferrer">
           <div class="btn-left">
-            <span class="btn-idx">四</span>
+            <span class="btn-idx">04</span>
             <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path>
               <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
@@ -665,50 +638,34 @@
           </div>
           <div class="btn-right">
             <span class="btn-handle">@Auralixthunder</span>
-            <span>⚔</span>
+            <span>↗</span>
           </div>
         </a>
       </nav>
 
+      <!-- Live Interactive Terminal -->
       <div class="cli-box">
         <div class="cli-output" id="cliOut">
-          <div class="sys">[DOJO] KenbuOS v4.0 ready // Try 'kata', 'skills', 'theme emerald'</div>
+          <div class="sys">[BOOT] AramanOS v3.0 initialized // Type 'help'</div>
         </div>
         <div class="cli-input-row">
-          <span class="cli-prompt">arman@dojo:~$</span>
-          <input class="cli-input" id="cliIn" type="text" placeholder="help | kata | skills | whoami | clear" autocomplete="off" />
+          <span class="cli-prompt">arman@dev:~$</span>
+          <input class="cli-input" id="cliIn" type="text" placeholder="help | skills | whoami | theme" autocomplete="off" />
         </div>
       </div>
     </div>
 
+    <!-- Footer Status -->
     <div class="footer-bar">
       <span id="clock">IST --:--:--</span>
       <button class="copy-btn" id="copyBtn" type="button">⧉ COPY_URL</button>
     </div>
   </main>
 
-  <div class="toast" id="toast">URL COPIED // 完了</div>
+  <div class="toast" id="toast">URL COPIED // コピー完了</div>
 
   <script>
-    // 0. PFP Fallback Chain (local pfp.jpg -> GitHub avatar -> SVG crest)
-    function handlePfpError(img) {
-      const step = Number(img.dataset.fallbackStep || "0");
-      if (step === 0) {
-        img.dataset.fallbackStep = "1";
-        img.src = "https://github.com/Arman-5911.png";
-      } else {
-        img.onerror = null;
-        img.src = "data:image/svg+xml;utf8," + encodeURIComponent(
-          `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
-            <rect width="120" height="120" fill="#0d0d12"/>
-            <circle cx="60" cy="60" r="42" fill="none" stroke="#c1121f" stroke-width="4"/>
-            <text x="60" y="75" text-anchor="middle" fill="#f1ede4" font-size="44" font-family="sans-serif" font-weight="900">侍</text>
-          </svg>`
-        );
-      }
-    }
-
-    // 1. Optional Cyber SFX
+    // 1. Optional Subtle Cyber SFX (Web Audio API)
     let soundEnabled = false;
     let audioCtx = null;
     const soundBtn = document.getElementById("soundToggle");
@@ -718,9 +675,9 @@
       if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
       const osc = audioCtx.createOscillator();
       const gain = audioCtx.createGain();
-      osc.type = "triangle";
+      osc.type = "square";
       osc.frequency.value = freq;
-      gain.gain.setValueAtTime(0.035, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.03, audioCtx.currentTime);
       gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
       osc.connect(gain);
       gain.connect(audioCtx.destination);
@@ -737,9 +694,9 @@
 
     // 2. Theme Switcher
     const themes = {
-      crimson: { main: "#c1121f", head: "#f1ede4", fade: "rgba(7, 7, 9, 0.1)" },
-      emerald: { main: "#00ff66", head: "#e6fff0", fade: "rgba(3, 7, 5, 0.1)" },
-      cyan:    { main: "#00e5ff", head: "#e0faff", fade: "rgba(3, 6, 12, 0.1)" }
+      crimson: { main: "#ff2a55", head: "#ffe4ea", fade: "rgba(5, 5, 7, 0.09)" },
+      emerald: { main: "#00ff66", head: "#e6fff0", fade: "rgba(3, 7, 5, 0.09)" },
+      cyan:    { main: "#00e5ff", head: "#e0faff", fade: "rgba(3, 6, 12, 0.09)" }
     };
     let activeTheme = themes.crimson;
 
@@ -754,10 +711,10 @@
       dot.addEventListener("click", () => setTheme(dot.dataset.set));
     });
 
-    // 3. Matrix Rain
+    // 3. Japanese Katakana Matrix Rain
     const canvas = document.getElementById("matrix");
     const ctx = canvas.getContext("2d");
-    const glyphs = "剣道斬撃魂影アイウエオカキクケコサシスセソタチツテト01<>/{}";
+    const glyphs = "アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホ01<>/{}[]";
     const fontSize = 15;
     let drops = [];
 
@@ -773,7 +730,7 @@
     let last = 0;
     function render(t) {
       requestAnimationFrame(render);
-      if (t - last < 44) return;
+      if (t - last < 42) return;
       last = t;
 
       ctx.fillStyle = activeTheme.fade;
@@ -784,8 +741,10 @@
         const ch = glyphs[Math.floor(Math.random() * glyphs.length)];
         const x = i * fontSize;
         const y = drops[i] * fontSize;
-        ctx.fillStyle = Math.random() > 0.9 ? activeTheme.head : activeTheme.main;
+
+        ctx.fillStyle = Math.random() > 0.88 ? activeTheme.head : activeTheme.main;
         ctx.fillText(ch, x, y);
+
         if (y > canvas.height && Math.random() > 0.975) drops[i] = 0;
         drops[i]++;
       }
@@ -816,51 +775,52 @@
 
       switch (cmd) {
         case "help":
-          printLine("cmds: kata, whoami, skills, links, theme crimson|emerald|cyan, clear", true);
-          break;
-        case "kata":
-          printLine("一閃 (Issen): 100% focus, zero wasted DOM nodes.", true);
+          printLine("cmds: whoami, skills, links, theme crimson|emerald|cyan, clear, sudo", true);
           break;
         case "whoami":
-          printLine("Armandeep Singh // Web Dev from Sirsa, Haryana");
+          printLine("Armandeep Singh // Web Dev from Sirsa, Haryana (IN)");
           break;
         case "skills":
-          printLine("HTML5 | CSS3 | JS | React | Sumi-e UI");
+          printLine("HTML5 | CSS3 | JavaScript | React | UI Architecture");
           break;
         case "links":
           printLine("IG: @ramgharia_arman_5911 | GH: Arman-5911 | YT: @Auralixthunder");
           break;
         case "theme crimson":
           setTheme("crimson");
-          printLine("Stance -> Sumi Crimson", true);
+          printLine("Theme set -> sumi-crimson", true);
           break;
         case "theme emerald":
           setTheme("emerald");
-          printLine("Stance -> Matrix Emerald", true);
+          printLine("Theme set -> matrix-emerald", true);
           break;
         case "theme cyan":
           setTheme("cyan");
-          printLine("Stance -> Tokyo Cyan", true);
+          printLine("Theme set -> tokyo-cyan", true);
+          break;
+        case "sudo":
+          printLine("ACCESS DENIED //Nice try, hacker.", true);
           break;
         case "clear":
           cliOut.innerHTML = "";
           break;
         default:
-          printLine(`sh: ${cmd}: unknown command`);
+          printLine(`bash: ${cmd}: command not found (try 'help')`);
       }
     });
 
+    // 5. Link hover sounds
     document.querySelectorAll(".link-btn").forEach((el) => {
       el.addEventListener("mouseenter", () => playBeep(440, 0.025));
     });
 
-    // 5. 3D Tilt
+    // 6. Subtle 3D Tilt (Desktop)
     const card = document.getElementById("card");
     if (window.matchMedia("(pointer: fine)").matches) {
       document.addEventListener("mousemove", (e) => {
         const r = card.getBoundingClientRect();
-        const x = (e.clientX - r.left - r.width / 2) / 38;
-        const y = -(e.clientY - r.top - r.height / 2) / 38;
+        const x = (e.clientX - r.left - r.width / 2) / 36;
+        const y = -(e.clientY - r.top - r.height / 2) / 36;
         card.style.transform = `rotateX(${y.toFixed(2)}deg) rotateY(${x.toFixed(2)}deg)`;
       });
       document.addEventListener("mouseleave", () => {
@@ -868,7 +828,7 @@
       });
     }
 
-    // 6. Live IST Clock
+    // 7. Live IST Clock
     const clockEl = document.getElementById("clock");
     function tick() {
       const t = new Date().toLocaleTimeString("en-IN", {
@@ -883,7 +843,7 @@
     tick();
     setInterval(tick, 1000);
 
-    // 7. Copy URL
+    // 8. Copy URL
     const copyBtn = document.getElementById("copyBtn");
     const toast = document.getElementById("toast");
     copyBtn.addEventListener("click", async () => {
